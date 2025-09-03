@@ -1,67 +1,56 @@
-# web_video_streamer
+# 🎥 web_video_streamer
 
-Real-time OpenCV video streaming to web browsers using Server-Sent Events.
+Stream OpenCV video to browsers in real-time. Zero configuration. Just works.
 
-## Features
-- Stream OpenCV Mat frames to web browsers
-- Auto-detects frame dimensions
-- Real-time FPS and latency statistics
-- Zero-configuration setup
+![Status](https://img.shields.io/badge/status-active-success.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-## Requirements
-- OpenCV 4.x
-- C++17
-- CMake 3.10+
+## ✨ Features
+- 📹 **Real-time streaming** - OpenCV Mat → Browser
+- 🎯 **Auto frame detection** - No size configuration needed  
+- 📊 **Live statistics** - FPS, latency, bandwidth
+- 🚀 **Zero setup** - Works out of the box
 
-## Installation
-```git
-  git clone git@github.com:Samorodowv/web_video_streamer.git
-  # or add as git submodule
-  git submodule add git@github.com:Samorodowv/web_video_streamer.git
-```
+## 🚀 Quick Start
 
-Add to your CMakeLists.txt:
-```cmake
+```bash
+# Clone
+git clone git@github.com:Samorodowv/web_video_streamer.git
+
+# Add to CMakeLists.txt
 add_subdirectory(web_video_streamer)
 target_link_libraries(your_app web_video_streamer)
 ```
 
-## Usage
-
 ```cpp
 #include "VideoStreamer.h"
 
-// Create streamer (auto-detects frame size)
-VideoStreamer streamer(5000);  // port
+VideoStreamer streamer(5000);  // Just port number!
 streamer.start();
+streamer.updateFrame(frame);    // Send any cv::Mat
 
-// Send frames
-cv::Mat frame;
-streamer.updateFrame(frame);
-
-// Access at http://localhost:5000
+// View at http://localhost:5000 ✨
 ```
 
-## API
+## 📦 Requirements
+`OpenCV 4.x` • `C++17` • `CMake 3.10+`
 
-```cpp
-// Constructors
-VideoStreamer(int port);                        // Auto-detect size
-VideoStreamer(int width, int height, int port); // Explicit size
+## 📖 API
 
-// Methods
-void start();                    // Start server
-void stop();                     // Stop server
-void updateFrame(cv::Mat frame); // Send frame
-bool isRunning();               // Check status
-```
+| Method | Description |
+|--------|------------|
+| `VideoStreamer(port)` | Auto-detect frame size |
+| `start()` | Start streaming server |
+| `updateFrame(frame)` | Send frame to browser |
+| `stop()` | Stop server |
 
-## Structure
+## 🏗️ Structure
 ```
 web_video_streamer/
-├── include/          # Headers
-├── css/             # Styles
-├── js/              # Client code
-├── index.html       # Web interface
-└── CMakeLists.txt   # CMake config
+├── include/       # C++ headers
+├── css/js/        # Web interface  
+└── CMakeLists.txt # Easy integration
 ```
+
+---
+⭐ Star this repo if it helps your project!
