@@ -14,6 +14,11 @@ Real-time OpenCV video streaming to web browsers using Server-Sent Events.
 - CMake 3.10+
 
 ## Installation
+```git
+  git clone git@github.com:Samorodowv/web_video_streamer.git
+  # or add as git submodule
+  git submodule add git@github.com:Samorodowv/web_video_streamer.git
+```
 
 Add to your CMakeLists.txt:
 ```cmake
