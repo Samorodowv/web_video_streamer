@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Stream</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="status" class="status disconnected">Connecting...</div>
+        
+        <canvas id="videoCanvas"></canvas>
+        
+        <div class="info">
+            <div class="stat">
+                <strong>FPS:</strong> <span id="fps">0</span>
+            </div>
+            <div class="stat">
+                <strong>Frames:</strong> <span id="frameCount">0</span>
+            </div>
+            <div class="stat">
+                <strong>Latency:</strong> <span id="latency">0ms</span>
+            </div>
+            <div class="stat">
+                <strong>Bandwidth:</strong> <span id="bandwidth">0 KB/s</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/stream.js"></script>
+</body>
+</html>
